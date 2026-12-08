@@ -10,13 +10,13 @@ Every screenshot carries “SIMULATED TESTNET • $0 VALUE”; never present fix
 | Hook | Alarm at 06:00; covered ending balance; cost question by 2.0s | Agent task and starting balance |
 | Caption | Inter ExtraBold; three-word chunks; cyan evidence, amber failure | Verbs, timestamps, quantities |
 | Retention | Actions at 4/9/18s; re-hooks at 8/15/22s; reveal at 26s | Three actions, one failure, final balance |
-Keep the 30-second grid and the question “What did it cost?” for episodes 001–005.
-Change exactly one story slot per day: the agent's assigned task.
+Keep the 30-second grid and the exact spoken hook word “Cost?” for episodes 001–005.
+Change exactly one story slot per daily production: the agent's assigned task; all other episode structure stays locked.
 Balance, receipts and failure are consequences of that task, not independent experiments.
-A usable story has 3 timestamped actions, 1 documented failure and 1 reconciled balance.
-Reject a story missing any of those 5 evidence units; do not invent live evidence.
-For a simulation, invent the entire ledger and label every evidence frame as simulated.
-The delivery artifact is a 30-second MP4; this entry supplies its reproducible recipe.
+A usable story has exactly 3 timestamped action receipts, 1 documented failure receipt and 1 fee-reconciled balance.
+Reject a story unless all 5 evidence units are visible in the final MP4; never invent live evidence.
+For a simulation, use a wholly synthetic ledger and keep “SIMULATED TESTNET • $0 VALUE” visible in every frame.
+Export exactly 900 frames at 1080 × 1920, 30/1 fps; pass only if duration is exactly 30.000 seconds.
 
 ## 2. LOCK 1 HOOK (0.0–2.0s)
 Opening frame: charcoal #101820 canvas; no stock footage or face.
@@ -24,25 +24,25 @@ Phone silhouette occupies x=140–700, y=230–1190; camera is locked, frontal, 
 Alarm reads 06:00 in white at x=210, y=350; 144 px digits.
 Wallet card overlaps the phone at x=180, y=620, width=650, height=330.
 Its visible row reads “1.2500 → •.•••• tETH”; only the final value is covered.
-Small upward receipt-count arrow means activity, not a profit claim.
-Only moving element: a 24 px cyan alarm ring translates ±6 px at 6 Hz for 0.0–0.6s.
-Use hard edges, white text on charcoal, and a solid opaque mask over the final digits.
+Only moving element: a 24 px cyan alarm ring centered at x=740, y=422 translates ±6 px at 6 Hz for 0.0–0.6s.
+Use 2 px hard-edged card borders with 0 px feather; render all white text on #101820 and the balance mask at #101820, 100% opacity.
+A fixed 32 px upward arrow sits beside “RECEIPTS: 4”; it never animates and is never labeled “GAIN.”
 First spoken template: “My AI [past-tense task]. Cost?”
 First on-screen template: “MY AI [TASK] / OVERNIGHT / COST: ?”; reveal chunks with speech.
 Variant 1: “My AI farmed. Cost?”
 Variant 2: “My AI minted. Cost?”
 Variant 3: “My AI bridged. Cost?”
-Speak “My AI [task]” at 0.2s and “Cost?” at 1.3s with no dramatic pause. Render only the three-word setup at 170 words/min; its 0.2s clip must finish by 1.25s.
-Keep hook audio within 0.2–2.0s; the cost question must start by 1.5s and finish by 2.0s.
+Speak “My AI [task]” at 0.2s and “Cost?” at 1.3s. Render only the three-word setup at 170 words/min; its clip must end by 1.25s.
+Keep hook audio within 0.2–2.0s; pass only if “Cost?” starts at 1.3s (frame 39) and ends by 2.0s.
 Open loop: how much native test currency disappeared while the agent worked?
 Pay it off at exactly 26.0s, frame 780: unmask final balance and show the cost subtraction.
-Until frame 780, hide final digits in thumbnails, receipts, captions and narration.
-Ban frame-1 logos and episode slates: they displace the cost question from its 2-second slot.
-Ban intros and slow zooms: they spend the only 60 opening frames without adding evidence.
+Keep final-balance digits fully masked in every frame 0–779 and in all thumbnails; reveal first at frame 780 (26.0s).
+Ban logos and episode slates in frame 0: they replace the alarm or covered balance in the required opening composition.
+Ban any intro card and any scale change during 0.0–2.0s: use the locked 100% crop for all 60 frames.
 Mute test: show 0–2s once to 3 people; 3/3 must identify overnight AI work and unknown cost.
 Ask each person “What are you waiting to learn?”; pass only if 3/3 say cost or final balance.
 Thumbnail test: shrink frame 0 to 180 × 320; 3/3 must read 06:00 and see covered digits.
-If either test fails, enlarge the wallet card by 10%; repeat once before export.
+If either test fails, enlarge the wallet card by exactly 10% and repeat with 3 new viewers; if any test still fails, do not export.
 
 ## 3. LOCK 2 CAPTIONS
 Default: line captions in chunks of 1–3 words; never animate each syllable.
@@ -51,7 +51,7 @@ That exception displays exactly 1 word at a time for 300–600 ms, with no bounc
 This example uses line chunks throughout; timestamps remain evidence labels above captions.
 Font: Inter ExtraBold, weight 800, size 4.0% of frame height = 76.8 px at 1920.
 Use 77 px in the editor; line height 1.08; tracking 0; all-caps captions.
-Maximum 2 lines, 3 words per line; wrap at 21 characters before reducing any size.
+Maximum 2 lines, 3 words per line and 21 characters per line including spaces; if any limit fails, rewrite the caption, never shrink the 77 px font.
 Caption box: x=108–864, y=1190–1450; center at x=486, bottom anchor y=1450.
 Keep all meaning inside x=108–864, y=230–1450 for the 9:16 interface.
 Reserve x=900–1080 for buttons and y=1500–1920 for platform labels.
@@ -59,16 +59,12 @@ Evidence labels: Inter Bold 700, 58 px (3.02% height), inside x=108–864, y=460
 Simulation label: Inter Bold 700, 42 px (2.19%), x=108, y=240; always visible.
 Text base #FFFFFF; opaque caption backplate #101820, padding 18 px, radius 12 px.
 Stroke: #000000, 4 px outside; shadow: #000000 at 70%, x=0, y=4 px, blur=8 px.
-Evidence words get cyan #5CE1E6: timestamps, measured quantities, confirmed state verbs.
-Failure words get amber #FFD166: FAILED, ZERO, WASTED; amber overrides cyan.
-Highlight at most 1 word per line and 2 per chunk; omit colour when no word qualifies.
-Never colour filler words; colour must distinguish evidence from a failure at a glance.
-In the applied table, **bold** marks colour; use amber for failure words, cyan otherwise.
-If a bold phrase wraps, split it so each line contains only 1 highlighted word.
-Chunk timing: start 50 ms before the first word, rounded to the nearest frame.
-Hold 300–1200 ms per chunk; replace on speech boundaries, without fades.
-For a phrase longer than 1200 ms, divide at a word boundary into 1–3 word chunks.
-Do not repeat or flash a chunk to fill silence; silence can keep the evidence card.
+Colour whitelist: cyan #5CE1E6 for HH:MM timestamps, numeric quantities and CLAIMED, CONFIRMED, APPROVED, STAKED or PAUSED; amber #FFD166 for FAILED, ZERO or WASTED.
+Highlight at most 1 whitelisted word per line and 2 per chunk; all other words stay #FFFFFF.
+In the applied table, **bold** marks colour: amber for failure words, cyan otherwise.
+Never put more than 1 bold word on a rendered caption line; split any multi-highlight phrase into sequential chunks before rendering.
+Each caption chunk appears once, starts 50 ms before its first spoken word (nearest frame), and remains 300–1200 ms.
+For speech longer than 1200 ms, split at a word boundary into chunks of 1–3 words; do not duplicate or flash a chunk to fill silence.
 Table rows are one-second edit cells; captions may persist into the next cell.
 Align each spoken phrase to its listed cell; caption lead-in can enter the previous cell.
 Times use 24-hour HH:MM with leading zeroes; quantities use 4 decimals for tETH.
@@ -76,7 +72,7 @@ Write “1.2470 tETH,” “12 SEED,” and “0.0030 tETH”; never “$1.2470�
 Use the same decimal precision on starting, final and fee values; do not abbreviate decimals.
 Accessibility gate: every text colour against its actual backplate must reach WCAG 4.5:1.
 White, cyan and amber on #101820 exceed 4.5:1; never remove the opaque backplate.
-Read the caption transcript without audio: all 3 actions, the failure and cost must remain clear.
+Run a caption-only check with audio muted: pass only if a reviewer writes all 3 actions, the failure cause and final fee correctly (5/5 facts).
 
 ## 4. LOCK 3 RETENTION
 Each row below is [second, second+1); the applied table supplies the actual words.
@@ -112,20 +108,21 @@ Each row below is [second, second+1); the applied table supplies the actual word
 | 27 | Result held | Give 2 seconds to read |
 | 28 | Tomorrow's preflight question | Invite a specific reply |
 | 29 | Reset to opening composition | Reopen cost on replay |
-Visual change every 2 seconds maximum: hard cut, evidence-tab swap or label replacement.
-Allow 1-second cuts at 23/24/25s for fee arithmetic; no transition longer than 2 frames.
-Audio change every 4 seconds: cues at 0/4/8/12/16/20/24/28s.
-Use a 120 ms dry click except the 0s alarm and 12s low error tick; no rising music bed.
-Information-gap ladder: cost at 1.5s → cause at 8s → recovery at 15s → cost at 22s.
-Close cause at 11s and recovery at 19s; only the original cost gap survives to 26s.
+Change the visual at least every 2.0 seconds: make cuts at 0, 2, 4, …, 22, 26 and 28 seconds; fee cards also cut at 23, 24 and 25 seconds.
+Allow 1-second cuts at 23/24/25s; every cut is hard, with no transition longer than 2 frames.
+Audio cue onsets are exactly 0/4/8/12/16/20/24/28s; use a 120 ms dry click at each onset except the 0s alarm and 12s error tick.
+Alarm is a 120 ms, 880/660 Hz two-tone cue; error tick is a 120 ms 220 Hz sine; all other clicks are 120 ms noise bursts.
+Set cue peaks to −28 dBFS and voice peaks to −16 dBFS before final mastering; no music bed.
+Information-gap ladder: cost question at 1.3s → failure cause at 8s → recovery at 15s → cost reminder at 22s.
+Close the failure cause at 11s and recovery at 19s; leave only the balance-cost gap open until 26s.
 Midpoint template at 15s: “Would retrying cost [penalty]?”; example: “Would retrying cost double?”
 Each re-hook adds a visible changed state: warning tab, retry fork, then gas ledger.
 At 26.0s show “1.2500 − 0.0030 = 1.2470 tETH” and “12 SEED staked.”
-At 28s place the comment question above captions: “Tomorrow: PREFLIGHT or RETRY?”
-Spoken CTA: “Preflight? Or retry?”; episode 002 answers whether preflight saved gas at its 26s mark.
-End line at 29.0s: “What about tomorrow?”; finish voice by 29.65s.
-At 29.8s replace the composition with the exact frame-0 still for the last 6 frames.
-No outro; frame 899 and frame 0 are identical pixels, including caption and simulation label.
+At 28.0s speak “Preflight?” and at 29.0s speak “Or retry?”; both clips must end by 29.65s.
+Display the comment prompt “Tomorrow: PREFLIGHT or RETRY?” above captions from 28.0–29.8s.
+Episode 002 must answer “Did preflight save gas?” at exactly 26s using the measured receipt comparison.
+At 29.8s (frame 894), replace the composition with the exact frame-0 still through frame 899 (6 frames inclusive).
+Pass the loop-frame test only if decoded RGB pixels of frame 899 equal frame 0 at all 1080 × 1920 positions.
 Opening alarm motion starts again on replay; end audio at a zero crossing by 29.95s.
 Hold the paid-off balance for 26.0–28.0s before resetting; replay cannot erase the answer.
 
@@ -141,13 +138,14 @@ Generate 6 vector evidence boards from rectangles and editable text: alarm, clai
 Use #101820 backgrounds, #FFFFFF type, 12 px card radii; reuse section 2 coordinates.
 Video generation: Kdenlive 24.02 title clips from those boards; no generative video or camera motion.
 Project: 1080 × 1920 progressive, 30/1 fps, square pixels, Rec.709; duration 900 frames.
-Animate only the alarm ring with position keyframes every 2 frames; other changes are hard cuts.
+Animate only the alarm ring with a 6 Hz sine offset x=round(6 sin(2π·6·frame/30−π/10)) px, keyframed every output frame 0–18; hold its frame-0 x offset from frame 18 through 899.
+All other changes are hard cuts.
 Voice: espeak-ng 1.52, voice en-us, speed 155 words/min, pitch 42, amplitude 100.
 Render the first three-word setup separately at 170 words/min; verify it ends by 1.25s before the 1.3s “Cost?” cue.
 Render each nonempty spoken cell separately with: espeak-ng -v en-us -s 155 -p 42 -a 100 -w line.wav "[LINE]"; override -s 170 only for “My AI [task].”.
 Convert to PCM WAV, mono, 48 kHz in Audacity 3.4; trim silence to 20 ms before and 40 ms after.
-Place at the cell's start, except first line at 0.2s and cost question at 1.5s.
-If the opening setup clip exceeds 1.25s, remove silence and apply pitch-preserving +10% tempo; if still late, use a one-syllable task verb, never move “Cost?”.
+Place each clip at the listed cell's start, except the first line at 0.2s and “Cost?” at 1.3s.
+Use one syllable for the task verb if the setup exceeds 1.25s after +10% tempo; if it still exceeds 1.25s, block export until a shorter task phrase passes the timing gate.
 If any other clip crosses the next spoken cue, apply Change Tempo, preserve pitch, at most +10%.
 If it still crosses, shorten the line to at most 4 words and re-render; never shift the beat.
 Voice delivery is synthetic, neutral, with no music; do not clone a real person's voice.
@@ -172,7 +170,7 @@ Increment episode number daily; increment v01 only on export revisions; retain s
 | 30–35 | Run mute and thumbnail tests | Both section-2 tests pass |
 | 35–40 | Export and measure audio | 900 frames, 1080 × 1920, loudness passes |
 | 40–45 | Watch at 1× with audio, then muted | Reveal at 26s; end/start frame match |
-If a gate fails at minute 45, retain the previous episode template and fix before publishing.
+At minute 45, publish only if every exit criterion passes; otherwise keep the prior export and block this episode.
 
 ## 6. APPLIED BEAT BY BEAT: I Let My AI Farm a Testnet While I Slept
 Fixture ledger: initial 1.2500 tETH; no native transfers or faucet inflows during this run.
@@ -181,20 +179,20 @@ Fixture ledger: initial 1.2500 tETH; no native transfers or faucet inflows durin
 Native fees total 0.0030; ending native balance 1.2470; staked SEED balance 12.
 Agent policy: one recovery attempt, maximum 0.0050 tETH gas for the run; no private keys on screen.
 Evidence panels are local simulated fixtures; clock labels indicate scheduled transaction times.
-Each row covers [second, next second); row 30 is the endpoint, not an extra second.
-A dash means no new speech/caption; keep the previous evidence board unless a cut is specified.
+Each row labeled 0–29 covers [n,n+1); row 30 records the exact 30.000s playback boundary. The table must contain every integer label 0 through 30 once, in order.
+A dash means no new speech/caption; keep the previous evidence board unchanged until the next listed cut.
 | Second | Frame | Spoken line | On-screen caption | Re-hook / loop note |
 | --- | --- | --- | --- | --- |
 | 0 | 06:00 alarm; masked wallet | My AI farmed. | MY AI FARMED | Frame 0 saved; speech starts 0.2s |
 | 1 | Same; alarm stops at 0.6s | Cost? | OVERNIGHT → COST: ? | Caption at 1.25s; spoken question at 1.3s |
 | 2 | Baseline card, final digits masked | — | START: **1.2500** tETH | Baseline only |
 | 3 | Three-tab timeline slides in by cut | Three receipts. | THREE RECEIPTS | Promise evidence |
-| 4 | 02:00 claim receipt | Two: claimed twelve SEED. | **02:00** / CLAIMED **12** SEED | Action 1, one spoken line |
+| 4 | 02:00 claim receipt | Two: claimed twelve SEED. | **02:00** / CLAIMED 12 SEED | Action 1, one spoken line |
 | 5 | Receipt confirms SEED credited | — | **CONFIRMED** | Same receipt; new state label |
 | 6 | Gas chip reads 0.0006 tETH | — | GAS: **0.0006** tETH | One fee, no final balance |
 | 7 | Masked total; warning tab appears | — | TOTAL: ? | Cost held |
 | 8 | Warning tab fills wallet card | One receipt failed. | ONE RECEIPT **FAILED** | Re-hook 1: cause gap |
-| 9 | 03:30 reverted stake receipt | Three-thirty: staking failed. | **03:30** / STAKING **FAILED** | Action 2, one spoken line |
+| 9 | 03:30 reverted stake receipt | Three-thirty: staking failed. | **03:30** / STAKING **FAILED** | Action 2; wrap after slash so each line has 1 highlight |
 | 10 | Error label; 12 SEED still liquid | — | STAKING **FAILED** | Failure stays legible |
 | 11 | Allowance field outlined | Allowance was zero. | ALLOWANCE WAS **ZERO** | Single failure explained |
 | 12 | Failed receipt gas highlighted | — | GAS: **0.0004** tETH | Revert still consumes gas |
@@ -214,7 +212,7 @@ A dash means no new speech/caption; keep the previous evidence board unless a cu
 | 26 | Unmask 1.2470; show full subtraction | Fees: 0.0030 tETH. | SPENT **0.0030** tETH | Original loop pays off at 26.0s |
 | 27 | Hold arithmetic + 12 SEED position | — | LEFT: **1.2470** tETH | Full 2-second result hold |
 | 28 | Question card above caption | Preflight? | CAN PREFLIGHT / SAVE GAS? | Comment card: PREFLIGHT or RETRY? |
-| 29 | Question until 29.8; then frame-0 still | Or retry? | OR RETRY? | Last 6 frames restore frame 0 completely |
+| 29 | Question until 29.8; then frame-0 still | Or retry? | OR RETRY? | Spoken clip ends by 29.65s; last 6 frames match frame 0 |
 | 30 | Playback boundary: opening alarm resumes | — | — | Endpoint; frame-0 pixels repeat |
 
 ## 7. SERIES CARRY-OVER
@@ -228,15 +226,17 @@ Track after 48 hours, with at least 1,000 feed impressions and 300 video starts 
 Below either sample minimum, mark INSUFFICIENT and collect another 48 hours; do not judge the formula.
 Viewed-vs-swiped = viewed / (viewed + swiped); average view duration % = average seconds / 30 × 100.
 Loop rate = starts that replay frame 0 after reaching frame 899 / starts reaching frame 899 × 100.
-Use player replay events when available; if unavailable mark loop rate N/A, never infer it from AVD.
-KEEP when viewed ≥70%, AVD ≥85%, and measured loop rate ≥15%.
-TWEAK when viewed ≥55%, AVD ≥65%, and loop ≥5%, but any KEEP threshold fails.
-KILL the tested variant when viewed <55%, AVD <65%, or loop <5% on 2 eligible consecutive episodes.
-With N/A loop data, decisions are provisional from the first 2 metrics; no loop-based claim or kill.
-Change 1 production variable per 2-episode pair: e.g. mask width 650→715 px; freeze all other locks.
+Use player replay events when available; if fewer than 1 start reaches frame 899, mark loop rate N/A; never infer it from AVD.
+KEEP only when viewed ≥70%, AVD ≥85% and measured loop rate ≥15%.
+TWEAK when viewed ≥55%, AVD ≥65% and measured loop rate ≥5%, but at least 1 KEEP threshold fails.
+HOLD when any TWEAK floor fails in 1 eligible episode; collect a second eligible episode before a kill decision.
+KILL the variant when any measured TWEAK floor (viewed 55%, AVD 65%, loop 5%) fails in both of 2 consecutive eligible episodes.
+With N/A loop data, KEEP requires viewed ≥70% and AVD ≥85%; loop cannot trigger TWEAK or KILL.
+Change exactly 1 production variable per matched 2-episode pair; before the pair, record 1 target metric (viewed-vs-swiped, AVD or loop rate).
+Example: mask width 650→715 px; hold all other settings and the task/ledger constant.
 Compare the same task/ledger in the pair; resume daily task changes only after choosing a variant.
-Keep the changed value only if its target metric rises ≥5 percentage points with no other metric falling >3.
-If the pair is inconclusive, retain the earlier value; log both metrics and the exact changed value.
+Keep the changed value only if its recorded target metric rises by ≥5 percentage points and neither other measured metric falls by >3 percentage points.
+If either condition fails, revert to the earlier value; log the three metric results for both episodes and the changed value.
 
 ## 8. Failure fixes
 | Symptom | Lock at fault | Exact fix |
@@ -248,4 +248,4 @@ If the pair is inconclusive, retain the earlier value; log both metrics and the 
 | AVD <65%; drop around 15s | Retention | Restore retry fork exactly at 15s; remove 2s of duplicated receipt hold |
 | Final digits appear before 26s | Retention | Mask every early digit instance; inspect frames 0–779 |
 | Loop <5% twice | Retention | Restore identical frames 899/0 and finish speech by 29.65s |
-| Fee subtraction does not reconcile | Retention | Correct ledger first; regenerate affected captions and 26s card |
+| Fee subtraction does not reconcile | Retention | Re-sum fees; require exactly 0.0000 tETH discrepancy before replacing the 26s card |
